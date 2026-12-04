@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>词语炼金 Word Alchemy — 把两个词炼成一个新词</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1>⚗️ 词语炼金 <span>Word Alchemy</span></h1>
+      <p class="tagline">不是猜词，是炼词：两个词块合体，炼出一个真正的复合词</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><label>关卡</label><b id="stat-stage">晨露 · Dawn</b></div>
+      <div class="stat"><label id="stat-time-label">时间</label><b id="stat-time">02:30</b></div>
+      <div class="stat"><label>分数</label><b id="stat-score">0</b></div>
+      <div class="stat"><label id="stat-lives-label">坩埚</label><b id="stat-lives">❤❤❤</b></div>
+      <div class="stat"><label>炼成</label><b id="stat-fusions">0/10</b></div>
+      <div class="stat"><label>连炼</label><b id="stat-combo">连炼 —</b></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="board">
+      <div class="cauldron">
+        <div class="slot" id="slot-1">选一块</div>
+        <div class="plus">+</div>
+        <div class="slot" id="slot-2">再选一块</div>
+        <div class="equals">=</div>
+        <div class="result" id="result">？</div>
+        <button type="button" id="btn-fuse" class="fuse">🔥 炼！</button>
+      </div>
+      <p id="message" class="message" role="status">点两块词牌放进坩埚，炼出一个真正的复合词！</p>
+      <div id="hand" class="hand" aria-label="词牌"></div>
+      <p class="hint-line">点词牌或拖进坩埚，或按键盘 1–6 选牌；Enter 炼词，H 提示，S 洗牌。点一下已选的牌可以拿回来。</p>
+      <div class="controls">
+        <button type="button" id="btn-hint">💡 提示（3）</button>
+        <button type="button" id="btn-shuffle">🔀 洗牌</button>
+        <button type="button" id="btn-codex">📖 图鉴</button>
+        <button type="button" id="btn-how">📖 玩法</button>
+        <button type="button" id="btn-restart">↺ 重开</button>
+        <button type="button" id="btn-sound" data-muted="false">🔊 声音</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <h2>🏺 炼成的词</h2>
+      <ol id="forged"></ol>
+      <div class="goal">
+        <h2>🎯 目标</h2>
+        <p id="goal-text">150 秒内炼成 10 个词，拿到 1500 分，成为炼金大师。炼错 3 次坩埚就凉了。连续炼成有连炼加分，最高 x2.0；获胜时剩余时间每秒 +2 分。</p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="overlay-start" class="overlay overlay-hero">
+    <div class="hero">
+      <div class="hero-brand">
+        <h1>⚗️ 词语炼金 <span>Word Alchemy</span></h1>
+        <p class="hero-tagline">两个词，炼出一个新词。</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" id="btn-start" class="big hero-start">🔥 开始炼词 · 计时</button>
+        <button type="button" id="btn-start-relaxed" class="big hero-start hero-relaxed">🌿 轻松模式 · 不计时</button>
+        <button type="button" id="btn-about" class="about-link">📖 关于 / 玩法</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay-about" class="overlay" hidden>
+    <div class="panel about-panel">
+      <button type="button" id="btn-about-close" class="panel-close" aria-label="关闭">✕</button>
+      <h2>⚗️ 词语炼金 <span>Word Alchemy</span></h2>
+      <p class="lede">别的文字游戏让你猜一个藏起来的词。这个游戏反过来：<b>词都摆在你面前，你要把它们炼成新词。</b></p>
+      <ol class="rules">
+        <li><b>选两块词牌</b>放进坩埚，比如 <b>SUN（太阳）</b> + <b>FLOWER（花）</b>。</li>
+        <li>点 <b>🔥 炼！</b>如果它们拼成一个真正的复合词——<b>SUNFLOWER（向日葵）</b>——就炼成了，得分！</li>
+        <li>炼错了扣一颗心，坩埚凉 3 次游戏结束。每块牌下面都有中文意思，不认识的词也能玩。</li>
+        <li>连续炼成有连炼加分；每炼成 3–4 个词就进入下一关，词越来越长。150 秒内炼成 10 个词、拿到 1500 分就赢。</li>
+      </ol>
+      <p class="example">试一手：RAIN + BOW = RAINBOW（彩虹）🌈　BUTTER + FLY = BUTTERFLY（蝴蝶）🦋</p>
+      <p class="keys">键盘：1–6 选牌 · Enter 炼词 · H 提示 · S 洗牌</p>
+    </div>
+  </div>
+
+  <div id="overlay-over" class="overlay" hidden>
+    <div class="panel">
+      <h2 id="over-title">🏆 炼金大师！</h2>
+      <p id="over-score" class="big-score">0 分</p>
+      <p id="over-detail"></p>
+      <h3>最亮的几炼</h3>
+      <ol id="over-best"></ol>
+      <button type="button" id="btn-codex-over" class="big secondary">📖 查看图鉴</button>
+      <button type="button" id="btn-again" class="big">↺ 再炼一局</button>
+    </div>
+  </div>
+
+  <div id="overlay-codex" class="overlay" hidden>
+    <div class="panel codex-panel">
+      <button type="button" id="btn-codex-close" class="panel-close" aria-label="关闭">✕</button>
+      <h2>📖 炼金图鉴</h2>
+      <p id="codex-count" class="codex-count">已发现 0 / 129</p>
+      <p class="codex-note">炼出过的词会亮起来；没见过的只露一点线索——两个词块的意思。</p>
+      <div id="codex-list"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
