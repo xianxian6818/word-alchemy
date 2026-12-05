@@ -145,6 +145,19 @@ export function render(game) {
 
 // --- Discovery compendium （炼金图鉴） ------------------------------------
 
+/** Keep the About panel's codex progress bar in sync with the game.
+ * Called whenever the About panel opens; in screenshot mode the game
+ * carries the deterministic 37/129 seed, in normal play the real count. */
+export function updateAboutCodex(game) {
+  const fill = $('about-codex-fill');
+  const label = $('about-codex-label');
+  if (!fill || !label) return;
+  const total = COMPOUNDS.length;
+  const n = game.discovered.size;
+  fill.style.width = `${((n / total) * 100).toFixed(1)}%`;
+  label.textContent = `图鉴 ${n} / ${total} 已发现`;
+}
+
 let lastCodexCount = -1;
 
 /** Stage index of a compound, from its position in the list. */

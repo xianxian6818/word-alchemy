@@ -9,8 +9,8 @@
 import { TUNING } from './config.js';
 import { createGame, endGame } from './state.js';
 import { wireInput } from './input.js';
-import { render, renderCompendium } from './render.js';
-import { applyShot, shotFromUrl } from './shots.js';
+import { render, renderCompendium, updateAboutCodex } from './render.js';
+import { applyShot, decorateShot, shotFromUrl } from './shots.js';
 
 const game = createGame();
 let timerId = null;
@@ -61,6 +61,7 @@ const shot = shotFromUrl();
 if (shot) {
   applyShot(game, shot);
   render(game);
+  decorateShot(game, shot);
 } else {
   render(game);
 }
@@ -82,6 +83,7 @@ document.getElementById('btn-restart').addEventListener('click', () => {
 const aboutOverlay = document.getElementById('overlay-about');
 function openAbout() {
   aboutOverlay.hidden = false;
+  updateAboutCodex(game);
   stopCountdown();
 }
 function closeAbout() {
